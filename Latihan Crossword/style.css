@@ -1,0 +1,180 @@
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: 'Poopins', sans-serif;
+}
+h1 {
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+}
+
+.crossword {
+    display: grid;
+    grid-template-rows: repeat(10, 60px);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(10, 60px);
+    box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    background-color: aliceblue;
+    border: 2px solid rgb(102, 122, 140);
+}
+
+.unused {
+    background-color: rgb(102, 122, 140);
+}
+
+h1 {
+    text-align: center;
+    margin-right: 25%;
+    color: rgb(102, 122, 140);
+    font-size: 30pt;
+}
+
+input {
+    display: block;
+    position: relative;
+    font-size: 20px;
+    text-align: center;
+    height: 60px;
+    width: 60px;
+    background-color: transparent;
+    border: 0px solid;
+    z-index: 1;
+}
+
+.number {
+    position: relative;
+    font-weight: 300;
+    color: rgb(102, 122, 140);
+    bottom: 60px;
+    left: 3px;
+    z-index: 10;
+}
+
+input:focus {
+    outline: none;
+    background-color: rgb(173, 222, 255);
+    width: 54px;
+    height: 58px;
+}
+
+.questions {
+    max-width: 40%;
+}
+
+h2 {
+    font-size: 20pt;
+    color: rgb(102, 122, 140);
+    text-align: center;
+}
+
+#questionList {
+    line-height: 2rem;
+    font-size: 1.5rem;
+}
+
+#questionsList li {
+    text-align: center;
+    list-style-position: inside;
+}
+
+button {
+    display: block;
+    margin: 0 auto;
+    padding: 3%;
+    background-color: rgb(102, 122, 140);
+    color: #ffff;
+    font-size: 14pt;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid transparent;
+}
+
+#answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap:  2rem;
+    justify-content: space-around;
+    visibility: hidden; 
+    color: rgb(102, 122, 140);
+    margin: 1.5rem;
+}
+
+button:hover~#answers {
+    visibility: visible;
+}
+
+button:hover {
+    background-color: #fff;
+    border: 2px solid rgb(102, 122, 140);
+    color:rgb(102, 122, 140);
+    cursor: pointer;
+    transition: all .2s ease;
+}/* RESPONSIVE */
+
+@media (max-width:768px){
+
+    .container{
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .crossword{
+        grid-template-rows: repeat(10, 40px);
+    }
+
+    .row{
+        grid-template-columns: repeat(10, 40px);
+    }
+
+    .cell{
+        width: 40px;
+        height: 40px;
+    }
+
+    input{
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    input:focus{
+        width: 36px;
+        height: 38px;
+    }
+
+    .number{
+        bottom: 40px;
+        font-size: 10px;
+    }
+
+    .questions{
+        max-width: 90%;
+        text-align: center;
+    }
+
+    #questionList{
+        font-size: 1.2rem;
+    }
+
+    h1{
+        margin-right: 0;
+    }
+
+}
+

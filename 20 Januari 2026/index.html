@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Add Nilai Siswa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x.icon">
+</head>
+<body>
+    <div class="judul">
+        <h1>Aplikasi Add Nilai Siswa</h1>
+    </div>
+    <div class="bungkus">
+        
+        <div class="input">
+        <input type="text" id="nama" placeholder="Input Nama Siswa" onkeypress="if(event.key==='Enter') tambahSiswa()">
+        <input type="number" id="nilai" placeholder="Input Nilai Siswa" onkeypress="if(event.key==='Enter') tambahSiswa()">
+        <input type="number" id="kehadiran" placeholder="Input Kehadiran Siswa" onkeypress="if(event.key==='Enter') tambahSiswa()">
+        <button onclick="tambahSiswa()">Input Siswa</button>
+        </div>
+        
+
+        <table>
+            <tr>
+                <th>Nama</th>
+                <th>Nilai</th>
+                <th>Kehadiran</th>
+                <th>Grade</th>
+                <th>Status</th>
+            </tr>
+            <tbody id="tabelSiswa"></tbody>
+        </table>
+
+        <div class="ratarata" id="ratarata"></div>
+    </div>
+
+    <script>
+        const daftarSiswa = [];
+
+        function tambahSiswa() {
+            const nama = document.getElementById('nama').value;
+            const nilai = Number(document.getElementById('nilai').value);
+            const kehadiran = document.getElementById('kehadiran').value;
+
+            // validasi form input
+            if(nama === "" || isNaN(nilai) || isNaN(kehadiran)){
+            alert('Semua form harus terisi');
+            return;
+
+        }
+
+        // validasi form jika menggunakan kurang dari 0
+        if(nama < 0 || nilai > 100 || kehadiran > 100){
+            alert('Nilai dan kehadiran harus 10 s/d 100');
+            return;
+        }
+
+        let grade = "";
+        if(nilai >= 85) {
+            grade = "A";
+        } else if(nilai >= 75) {
+            grade = "B";
+        } else if(nilai >= 60) {
+            grade = "C"
+        } else {
+            grade = "D"
+        }
+
+        let status = "";
+        if(nilai >= 75 && kehadiran >= 80) {
+            status = "Lulus"
+        } else {
+            status = "Tidak Lulus"
+        }
+
+        const siswa = {
+            nama, 
+            nilai, 
+            kehadiran, 
+            grade,
+            status
+        };
+
+        daftarSiswa.push(siswa);
+        tampilkanSiswa();
+        hitungRataRata();
+
+        // Reset Form
+        document.getElementById('nama').value = "";
+        document.getElementById('nilai').value = "";
+        document.getElementById('kehadiran').value = "";
+    }
+
+    function tampilkanSiswa() {
+        const tabel = document.getElementById('tabelSiswa');
+        tabel.innerHTML = "";
+    
+
+        daftarSiswa.forEach(siswa => {
+            const row = `
+            <tr>
+                <td>${siswa.nama}</td>
+                <td>${siswa.nilai}</td>
+                <td>${siswa.kehadiran}</td>
+                <td>${siswa.grade}</td>
+                <td>${siswa.status}</td>
+            </tr>
+        `;
+        tabel.innerHTML += row;
+        })
+    }
+
+    function hitungRataRata() {
+        let total = 0; 
+
+        daftarSiswa.forEach(siswa => {
+            total += siswa.nilai;
+        });
+
+        const rataRata = total / daftarSiswa.length;
+        document.getElementById('ratarata').innerText = `
+            Rata-rata nilai kelas : ${rataRata.toFixed(2)}
+        `;
+    }
+    </script>
+</body>
+</html>
+

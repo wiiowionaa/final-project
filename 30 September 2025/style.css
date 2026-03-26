@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+h1 {
+    padding: 40px;
+    text-align: center;
+    align-items: center;
+    height: 25px;
+    background-color: rgb(152, 147, 123);
+    color: white;
+}
+
+.bungkus {
+    display: flex;
+    margin-left: 120px;
+    margin-top: 40px;
+    height: 500px;
+    width: 650px;
+}
+
+.bungkus h2 {
+    width: 500px;
+}
+
+.bungkus video {
+    background-color: black;
+    height: 400px;
+    width: 520px;
+}
+
+.bungkus button {
+    width: 150px;
+    margin-top: 10px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background-color: rgb(152, 147, 123);
+    color: white;
+}
+
+.foto {
+    margin-top: 25px;
+    margin-left: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: repeat(2, auto);
+    gap: 20px;
+    overflow: scroll;
+    width: 750px;
+    max-width: 4200px;
+    height: 70vh;
+    background-color: rgb(170, 170, 170);
+}
+
+.hai {
+    margin-left: -35px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .bungkus {
+        flex-direction: column;
+        margin-left: 0;
+        width: 100%;
+        align-items: center;
+        height: auto;
+    }
+
+    .bungkus h2 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .bungkus video {
+        width: 90%;
+        height: auto;
+    }
+
+    .foto {
+        width: 90%;
+        margin-left: 0;
+        grid-template-columns: repeat(2, 1fr);
+        height: auto;
+    }
+
+    .hai {
+        margin-left: 0;
+        text-align: center;
+    }
+
+}

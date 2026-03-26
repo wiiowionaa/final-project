@@ -1,0 +1,117 @@
+/* *{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+.hi {
+    color: white;
+    background-color: rgb(184, 158, 134);
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    height: 80px;
+    font-size: 15pt;
+}
+
+.textarea {
+    width: 455px;
+    height: 300px;
+    display: flex;
+    margin-left: 450px;
+    margin-top: 20px;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    font-size: 20pt;
+    padding: 20px;
+}
+
+
+p {
+    color: white;
+    font-weight: bold;
+    background-color: rgb(184, 158, 134);
+    width: 200px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    margin-left: 450px;
+    margin-top: 15px;
+    height: 40px;
+    width: 500px;
+}
+
+@media (max-width: 667px) {
+    .hi {
+        width: 2000px;
+    }
+
+    .textarea {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        display: flex;
+        margin-right: 100px;
+    }
+} */
+
+body {
+    background: white;
+    font-family: sans-serif;
+    color: rgb(255, 255, 255);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    background: linear-gradient( 90deg, rgb(184, 158, 134),  rgb(197, 159, 126));
+    padding: 20px;
+    font-size: 18pt;
+    border-radius: 10px;
+    width: 80%;
+    box-shadow: 0 0 10px black;
+    color: white;
+}
+
+.textarea { 
+    width: 80%;
+    height: 150px;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    background: linear-gradient( 90deg, rgb(184, 158, 134),  rgb(197, 159, 126));
+    border: solid 1px rgb(255, 255, 255);
+    color: rgb(255, 255, 255);
+    font-size: 15pt;
+}
+
+.counter-container {
+    margin-top: 15px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 667px) {
+    .container {
+        padding: 15px;
+    }
+
+    .textarea {
+        height: 100px;
+        font-size: 14px;
+    }
+
+    .counter-container {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

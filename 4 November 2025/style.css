@@ -1,0 +1,91 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+}
+
+h1 {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    background-color: rgb(179, 145, 129);
+    color: rgb(82, 66, 39);
+    height: 8vh;
+}
+
+.hai {
+    margin-top: 30px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+canvas {
+    border-radius: 20px;
+    border: 2px solid rgb(82, 66, 39);
+}
+
+.toolbox {
+    margin-top: 20px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+.toolbox .p {
+    background-color: rgb(179, 145, 129);
+    border-radius: 20px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+.toolbox button {
+    width: 50px;
+    height: 20px;
+    border-radius: 20px;
+    border: none;
+    color: black;
+    font-weight: bold;
+    margin: 20px;
+    font-size: 15pt;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.toolbox button:hover {
+    background-color: black;
+    color: white;
+}
+
+.toolbox input {
+    align-items: center;
+    cursor: pointer;
+}
+
+@media(max-width: 667px){
+    .utama {
+        width: 100%;
+        height: 100vh;
+    }
+
+    canvas {
+        width: 90%;
+        height: 75vh;
+        margin-left: 3px;
+    }
+
+    .toolbox {
+        justify-content: center;
+        display: flex;
+        align-items: center;
+    }
+}

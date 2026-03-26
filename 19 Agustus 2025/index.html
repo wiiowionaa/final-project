@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Tebak Angka</title>
+</head>
+<body>
+    <div class="container">
+    <h1>Tebak Angka</h1>
+    <div class="container1">
+         <input type="number" id="angka">
+          <button onclick="tebak()" id="tebak">Hitung</button>
+    </div>
+   <div class="container2">
+     <p>Hasil: <br><span id="hasil"></span></p>
+     </div>
+     <div class="container3">
+    <!-- <button onclick="main()" id="main">Main lagi?</button> -->
+   </div> 
+    </div>
+    <script>
+        let komputer = Math.floor(Math.random()*10)+1
+        function tebak() {
+            let angka = parseFloat(document.getElementById('angka').value)
+        if(komputer === angka) {
+            document.getElementById('hasil').innerHTML = `Kamu berhasil menebak angkanya: ${komputer}`;
+            document.getElementById('tebak').disabled = true
+
+        } else if(komputer < angka) {
+            document.getElementById('hasil').innerHTML = `Angka yang ditebak terlalu besar`;
+        } else {
+            document.getElementById('hasil').innerHTML = `Angka yang ditebak terlalu kecil`;
+        }
+    }
+    function main(){
+        document.getElementById('tebak').disabled = false;
+
+
+    }
+    </script>
+</body>
+</html>

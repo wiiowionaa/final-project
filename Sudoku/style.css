@@ -1,0 +1,70 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* judul */
+.judul {
+    text-align: center;
+    margin: 20px;
+}
+
+/* papan sudoku */
+.sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 90vw;
+    max-width: 500px;
+}
+
+/* blok 3x3 */
+.block {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 3px solid black;
+}
+
+/* kotak sudoku */
+.cell {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    text-align: center;
+    font-size: 22px;
+    border: 1px solid #999;
+}
+
+/* angka tetap */
+.cell:disabled {
+    background-color: #ddd;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .sudoku-board {
+        width: 95vw;
+    }
+
+    .cell {
+        font-size: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .cell {
+        font-size: 16px;
+    }
+
+}

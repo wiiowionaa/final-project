@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumah Sakit Indonesia Raya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+      <div class="judul1">
+        <h1>Rumah Sakit Indonesia raya</h1>
+    </div>
+  <div class="container1">
+     <div class="container2">
+         <div class="isi1">
+            <div class="counter1">
+                <h1>Counter 1</h1>
+            <div class="text">
+                <span>D</span><p id="number">0</p>
+            </div> 
+            <div class="buttons">
+                <div class="button1">
+            <button id="minus" onclick="kurang()"> - </button>
+            </div>
+            <div class="button2">
+            <button id="reset" onclick="reset()">Reset</button>
+            </div>
+            <div class="button3">
+             <button id="plus" onclick="tambah()"> + </button>
+            </div>
+            </div>
+            </div>
+         </div>
+     </div>
+
+     <div class="container2">
+         <div class="isi1">
+            <div class="counter1">
+                <h1>Counter 2</h1>
+            <div class="text">
+                <span>A</span><p id="number2">0</p>
+            </div>
+            <div class="buttons">
+                <div class="button1">
+            <button id="minus1" onclick="kurang1()"> - </button>
+            </div>
+            <div class="button2">
+            <button id="reset1" onclick="reset1()">Reset</button>
+            </div>
+            <div class="button3">
+             <button id="plus1" onclick="tambah1()"> + </button>
+            </div>
+            </div>
+            </div>
+         </div>
+     </div>
+  </div>
+
+
+
+   <script>
+console.log(3 === "3");
+
+
+    
+
+    function ubahTampilan() {
+        document.getElementById('number').textContent = number;
+        document.getElementById('plus').disabled = number === 10;
+        document.getElementById('minus').disabled = number === 0;
+    }
+
+    function tambah() {
+        number++;
+        ubahTampilan();
+    }
+
+    function kurang() {
+        number--;
+        ubahTampilan();
+    }
+
+    function kurang() {
+        if(number > 0){
+            number--;
+            ubahTampilan();
+        }
+    }
+
+    function tambah() {
+        if(number < 10){
+            number++;
+            ubahTampilan();
+        }
+    }
+    
+    function reset() {
+        number = 0;
+        ubahTampilan();
+    }
+
+    let number2 = 0;
+
+    
+    function ubahTampilan1() {
+        document.getElementById('number2').textContent = number2;
+        document.getElementById('plus2').disabled = number2 === 10;
+        document.getElementById('minus2').disabled = number2 === 0;
+    }
+
+    function tambah1() {
+        number2++;
+        ubahTampilan1();
+    }
+
+    function kurang1() {
+        number2--;
+        ubahTampilan1();
+    }
+
+    function kurang1() {
+        if(number2 > 0){
+            number2--;
+            ubahTampilan1();
+        }
+    }
+
+    function tambah1() {
+        if(number2 < 10){
+            number2++;
+            ubahTampilan1();
+        }
+    }
+    
+    function reset1() {
+        number2 = 0;
+        ubahTampilan1();
+    }
+   </script>
+</body>
+</html>

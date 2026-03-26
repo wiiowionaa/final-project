@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Angka Ganjil, Genap & Kelipatan</title>
+</head>
+<body>
+    <div class="judul">
+        <h2>13 Januari 2026 - Angka Ganjil, Genap & Kelipatan</h2>
+    </div>
+    <div class="utama">
+        <div class="bungkus">
+        <input type="number" id="numberInput" placeholder="Masukan angka">
+        <button onclick="tampilkanAngka()">Tampilkan</button>
+
+       <div class="container1">
+         <h3>Hasil</h3>
+        <div id="output"></div>
+       </div>
+    </div>
+    </div>
+
+    <script>
+        function tampilkanAngka() {
+            let angka = document.getElementById("numberInput").value 
+            let output = document.getElementById("output");
+
+            output.innerHTML = "";
+        
+            // for loop - untuk menampilkan angka 1 sampai numberinput
+            output.innerHTML += "<strong>Angka 1 sampai " + angka + "</strong><br>"
+            for(let i = 1; i <= angka; i++) {
+                output.innerHTML += i + " ";
+            }    
+            output.innerHTML += "<br><br> ";
+
+            // for loop - untuk menampilkan angka genap
+            output.innerHTML += "<strong>Angka genap " + "</strong><br>"
+            for(let i = 1; i <= angka; i++){
+                if(i % 2 === 0)
+                output.innerHTML += i + " ";
+            }
+
+            output.innerHTML += "<br><br> ";
+
+            // for loop - untuk menampilkan angka ganjil
+            output.innerHTML += "<strong>Angka ganjil " + "</strong><br>"
+            for(let i = 1; i <= angka; i++){
+                if(i % 2 === 1)
+                output.innerHTML += i + " ";
+            }
+
+            output.innerHTML += "<br><br> ";
+
+            // for loop - untuk menampilkan angka kelipatan 3
+            output.innerHTML += "<strong>Angka kelipatan 3 " + "</strong><br>"
+            for(let i = 1; i <= angka; i++){
+                if(i % 3 === 0)
+                output.innerHTML += i + " ";
+            }
+        }
+    </script>
+</body>
+</html>

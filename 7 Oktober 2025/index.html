@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Animasi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Scroll untuk melihat animasi</h1>
+    <div class="box"><h2>Small steps, big progress</h2></div>
+    <div class="box"><h2>Dream big, start small</h2></div>
+    <div class="box"><h2>Progress over perfection</h2></div>
+    <div class="box"><h2>Believe in yourself</h2></div>
+    <div class="box"><h2>Keep moving forward</h2></div>
+    <div class="box"><h2>Growth takes time</h2></div>
+    <div class="box"><h2>Be the reason someone smiles</h2></div>
+    <div class="box"><h2>Little by little</h2></div>
+    <div class="box"><h2>Create your own path</h2></div>
+    <div class="box"><h2>Do it with passion</h2></div>
+    <div class="box"><h2>Never stop learning</h2></div>
+    <div class="box"><h2>Trust the process</h2></div>
+    <div class="box"><h2>Enjoy the journey</h2></div>
+    <div class="box"><h2>Chase your dreams</h2></div>
+    <div class="box"><h2>Be Yourself</h2></div>
+    <script>
+        const boxes = document.querySelectorAll('.box');
+
+        window.addEventListener('scroll',checkBoxes);
+
+        checkBoxes()
+
+        function checkBoxes () {
+            const triggerButton = window.innerHeight / 5 * 4
+
+            boxes.forEach(box => {
+                const boxTop = box.getBoundingClientRect().top
+
+                if(boxTop < triggerButton){
+                    box.classList.add('show')
+                } else {
+                    box.classList.remove('show')
+                }
+            })
+        }
+
+    </script>
+</body>
+</html>

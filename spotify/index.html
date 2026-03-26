@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiow</title>
+  <link rel="stylesheet" href="Untitled-1style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <h2>🎵 Home</h2>
+        <p>Browse</p>
+        <p>Radio</p>
+        <h3>Playlist</h3>
+        <ul>
+          <li data-src="blueyungkai.mp3">Blue - Yungkai</li>
+          <li data-src="nothing.mp3">Kota Ini Tak Sama Tanpamu - Nadhif Basalamah</li>
+          <li data-src="until i found you.mp3">Until I Found You - Stephen Sanchez</li>
+          <li data-src="valentine.mp3">Valentine - Laufey</li>
+          <li data-src="my love all.mp3">My Love Mine All Mine - Mitski</li>
+          <li data-src="we fell in.mp3">We Fell in Love in October - Girl in Red</li>
+          <li data-src="remaja.mp3">Remaja - Hivi</li>
+          <li data-src="the 1975.mp3">About You - The 1975</li>
+          <li data-src="an art.mp3">An Art Gallery Could Never Be As Unique As You - mrld</li>
+          <li data-src="love..mp3">Love - Wave to Earth</li>
+        </ul>
+        <div class="new-playlist">New Playlist +</div>
+      </div>
+      <div>
+        <p class="welcome">Welcome Wiow</p>
+        <div class="avatar">
+          
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div>
+        <input type="text" placeholder="Cari musik" class="search">
+
+        <div class="playlist-info">
+          <h2 id="song-title">Hello</h2>
+          <p id="song-desc">Songs</p>
+
+        </div>
+ 
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Judul</th>
+              <th>Artis</th>
+              <th>Album</th>
+              <th>Durasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-src="lagu1.mp3"><td>1</td><td>Blue</td><td>Yung Kai</td><td>Blue</td><td>03:34</td></tr>
+            <tr data-src="lagu2.mp3"><td>2</td><td>Kota Ini Tak Sama Tanpamu</td><td>Nadhif Basalamah</td><td>Nadhif</td><td>04:36</td></tr>
+            <tr data-src="lagu3.mp3"><td>3</td><td>Until I Found You</td><td>Stephen Sanchez</td><td>Angel Face</td><td>02:55</td></tr>
+            <tr data-src="lagu4.mp3"><td>4</td><td>Valentine</td><td>Laufey</td><td>Everything I Know About Love</td><td>02:48</td></tr>
+            <tr data-src="lagu5.mp3"><td>5</td><td>My Love Mine All Mine</td><td>Mitski</td><td>The Land Is Inhospitable and So Are We</td><td>02:18</td></tr>
+            <tr data-src="lagu6.mp3"><td>6</td><td>We Fell in Love in October</td><td>Girl in Red</td><td>Single</td><td>03:07</td></tr>
+            <tr data-src="lagu7.mp3"><td>7</td><td>Remaja</td><td>Hivi</td><td>Kereta Kencan</td><td>03:36</td></tr>
+            <tr data-src="lagu8.mp3"><td>8</td><td>About You</td><td>The 1975</td><td>Being Funny in a Foreign Language</td><td>05:26</td></tr>
+            <tr data-src="lagu9.mp3"><td>9</td><td>An Art Gallery Could Never Be As Unique As You</td><td>mrld</td><td>Single</td><td>02:49</td></tr>
+            <tr data-src="lagu10.mp3"><td>10</td><td>Love</td><td>Wave to Earth</td><td>0.1 Flaws And All</td><td>05:05</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Control -->
+           <div class="progress-container">
+  <span id="currentTime">0:00</span>
+  <input type="range" id="progressBar" value="0" min="0" max="100" step="1">
+  <span id="totalTime">0:00</span>
+</div>
+      <div class="controls">
+        <button id="prev">⏮ Prev</button>
+        <button id="play">▶ Play</button>
+        <button id="stop">⏹ Stop</button>
+        <button id="next">⏭ Next</button>
+        <button id="repeat">🔁 Repeat : Off</button>
+      </div>
+    </main>
+ <!-- Progress bar + waktu -->
+
+    <!-- Lirik -->
+    <aside class="lyrics">
+      <p id="lyrics">
+      </p>
+    </aside>
+  </div>
+
+  
+  <!-- Audio player -->
+  <audio id="audioPlayer"></audio>
+
+  <script>
+    const audio = document.getElementById("audioPlayer");
+    const playBtn = document.getElementById("play");
+    const stopBtn = document.getElementById("stop");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+    const repeatBtn = document.getElementById("repeat");
+    let isRepeat = false;
+    let currentIndex = 0;
+
+    const playlist = [
+      { title: "Blue - Yungkai", src: "blueyungkai.mp3" },
+      { title: "Kota Ini Tak Sama Tanpa mu - Nadhif Basalamah", src: "kotaini.mp3" },
+      { title: "Until I Found You - Stephen Sanchez", src: "until i found you.mp3" },
+      { title: "Valentine - Laufey", src: "valentine.mp3" },
+      { title: "My Love Mine All Mine - Mitski", src: "my love all.mp3" },
+      { title: "We Fell in Love in October - Girl in Red", src: "we fell in.mp3" },
+      { title: "Remaja - Hivi", src: "remaja.mp3" },
+      { title: "About You - The 1975", src: "the 1975.mp3" },
+      { title: "An Art Gallery Could Never Be As Unique As You - mrld", src: "an art.mp3" },
+      { title: "Love - Wave to Earth", src: "love..mp3" }
+    ];
+  // Database lirik sederhana
+  const lyricsData = {
+    "blueyungkai.mp3": `
+    Your morning eyes, I could stare like watching stars<br>
+    I could walk you by, and I'll tell without a thought<br>
+    You'd be mine, would you mind if I took your hand tonight?<br>
+    Know you're all that I want this life<br>
+<br>
+    I'll imagine we fell in love <br>
+    I'll nap under moonlight skies with you<br>
+    I think I'll picture us, you with the waves<br>
+    The ocean's colors on your face<br>
+    I'll leave my heart with your air<br>
+    So let me fly with you<br>
+    Will you be forever with me?<br>
+<br>
+    My love will always stay by you<br>
+    I'll keep it safe, so don't you worry a thing<br>
+    I'll tell you I love you more<br>
+    It's stuck with you forever, so promise you won't let it go<br>
+    I'll trust the universe will always bring me to you<br>
+<br>
+    I'll imagine we fell in love<br>
+    I'll nap under moonlight skies with you<br>
+    I think I'll picture us, you with the waves<br>
+    The ocean's colors on your face<br>
+    I'll leave my heart with your air<br>
+    So let me fly with you<br>
+    Will you be forever with me?<br>
+
+    `,
+    "kotaini.mp3": `
+    Perjalanan melintasi kota ini <br>
+    Dua langit, dua hari kau temani aku di sini <br>
+    Jatuh cinta memang manis <br>
+    Tak mau waktu ini habis <br>
+<br>
+    Penuhilah hati ini tak lagi sendiri <br>
+    Oh, dengannya, dengan dia <br>
+    Langkahku sempurna <br>
+    Jatuh cinta memang manis <br>
+    Apalagi ada kamu di sini <br>
+<br>
+    Genggam tanganku sayang <br>
+    Kota ini tak sama tanpamu <br>
+    Masih rasa ingin lagi habiskan waktu di sini <br>
+    Mungkin tiga atau empat hari lagi <br>
+<br>
+    Penuhilah rencanamu bersamaku lagi <br>
+    Oh, denganmu terasa cepat berlalu <br>
+    Belum puas ingin lebih tahu jalanan kotamu <br>
+    Jatuh cinta memang lain <br>
+    Apalagi ada kamu di sini <br>
+<br>
+    Genggam tanganku sayang <br>
+    Kota ini tak sama tanpamu <br>
+    Masih rasa ingin lagi habiskan waktu di sini <br>
+    Mungkin tiga atau empat hari lagi <br>
+<br>
+    Genggam tanganku sayang <br>
+    Kota ini tak sama tanpamu <br>
+    Masih rasa ingin lagi habiskan waktu di sini <br>
+    Mungkin tiga atau empat hari lagi <br>
+    Genggam tanganku sayang <br>
+    Kota ini tak sama tanpamu <br>
+    Masih rasa ingin lagi habiskan waktu di sini <br>
+    Mungkin tiga atau empat hari lagi, oh <br>
+<br>
+    Atau mungkin selamanya? <br>
+    Rumahku hanyalah kita <br>
+    Kau dan aku sempurna di mana-mana <br>
+
+    `,
+    "until i found you.mp3": `
+    Georgia, wrap me up in all your <br>
+    I want you in my arms <br>
+    Oh, let me hold you <br>
+    I'll never let you go again like I did <br>
+    Oh, I used to say <br>
+<br>
+    I would never fall in love again until I found her <br>
+    I said, "I would never fall unless it's you I fall into" <br>
+    I was lost within the darkness, but then I found her <br>
+    I found you <br>
+<br>
+    Georgia, pulled me in, I asked to <br>
+    Love her once again <br>
+    You fell, I caught you <br>
+    I'll never let you go again like I did <br>
+    Oh, I used to say <br>
+<br>
+    I would never fall in love again until I found her <br>
+    I said, "I would never fall unless it's you I fall into" <br>
+    I was lost within the darkness, but then I found her <br>
+    I found you <br>
+<br>
+    I would never fall in love again until I found her <br>
+    I said, "I would never fall unless it's you I fall into" <br>
+    I was lost within the darkness, but then I found her <br>
+    I found you <br>
+
+    `,
+    "valentine.mp3": `
+    I've rejected affection <br>
+    For years and years <br>
+    Now I have it, and damn it <br>
+    It's kind of weird <br>
+<br>
+    He tells me I'm pretty <br>
+    Don't know how to respond <br>
+    I tell him that he's pretty too <br>
+    Can I say that? Don't have a clue <br>
+<br>
+    With every passing moment
+    I surprise myself <br>
+    I'm scared of flies
+    I'm scared of guys <br>
+    Someone, please, help <br>
+<br>
+    'Cause I think I've fallen <br>
+    In love this time <br>
+    I blinked and suddenly, I had a Valentine <br>
+<br>
+    What if he's the last one I kiss? <br>
+    What if he's the only one I'll ever miss? <br>
+    Maybe I should run, I'm only twenty-one <br>
+    I don't even know who I want to become <br>
+<br>
+    I've lost all control of my heartbeat now <br>
+    Got caught in a romance with him somehow <br>
+    I still feel a shock through every bone <br>
+    When I hear an "I love you" <br>
+    Cause now I've got someone to lose <br>
+<br>
+    The first one to ever like me back <br>
+    I'm seconds away from a heart attack <br>
+<br>
+    How the hell did I fall in love this time? <br>
+    And honestly, I can't believe I get to call you mine <br>
+    I blinked and suddenly <br>
+    I had a Valentine <br>
+    `,
+
+    "my love all.mp3": ` 
+    Moon, a hole of light <br>
+    Through the big top tent up high <br>
+    Here before and after me <br>
+    Shinin' down on me <br>
+    Moon, tell me if I could <br>
+    Send up my heart to you? <br>
+    So when I die, which I must do <br>
+    Could it shine down here with you? <br>
+    <br>
+    'Cause my love is mine, all mine <br>
+    I love, my, my, mine <br>
+    Nothing in the world belongs to me <br>
+    But my love, mine, all mine, all mine <br>
+<br>
+    My baby here on Earth <br>
+    Showed me what my heart was worth <br>
+    So when it comes to be my turn <br>
+    Could you shine it down here for her? <br>
+<br>
+    'Cause my love is mine, all mine <br>
+    I love, my, my, mine <br>
+    Nothing in the world belongs to me <br>
+    But my love, mine, all mine <br>
+    Nothing in the world is mine for free <br>
+    But my love, mine, all mine, all mine <br>
+    `,
+ "remaja.mp3": ` 
+    Kita remaja yang sedang dimabuk asmara <br>
+    Mengikat janji bersama selamanya <br>
+    Hati telah terikat, sepasang mata memikat <br>
+    Melambungkan asmara <br>
+    Yang selalu meminta <br>
+    Mengulur senja menanti datang <br>
+    Sang pemilik hati <br>
+    Rela menanti sejak terbit mentari <br>
+    Tak sabar 'tuk berbagi <br>
+    Segala isi di hati <br>
+    Ceriakan sanubari dan bercumbu di ujung hari <br>
+<br>
+    Indahnya kisah-kasih kita di masa remaja <br>
+    Di bawah rayu senja kita dimadu bermanja <br>
+    Tiada masa-masa yang lebih indah dari masa remaja <br>
+    Seakan dunia, milik berdua <br>
+<br>
+    Hati terasa merindu tanpa rasa duka <br>
+    Berkumandang merdu senandung asmara <br>
+    Kepada yang tercinta <br>
+    Nada-nada tercipta <br>
+    Genggam pesona jiwa <br>
+    Kuserahkan dan kau terima <br>
+    Kita dua insan <br>
+    Yang sedang bermadu kasih <br>
+    Tak peduli apa yang 'kan terjadi <br>
+    Yang kuingin saat ini <br>
+    Kau bersamaku disini <br>
+<br>
+    Indahnya kisah-kasih kita di masa remaja <br>
+    Di bawah rayu senja kita di madu bermanja <br>
+    Tiada masa-masa yang lebih indah dari masa remaja (dari masa remaja) <br>
+    Seakan dunia <br>
+    Seakan dunia <br>
+    Seakan dunia, milik berdua <br>
+    Masa remaja <br>
+    Seakan dunia, milik berdua <br>
+    `,
+    "my love all.mp3": ` 
+    Moon, a hole of light <br>
+    Through the big top tent up high <br>
+    Here before and after me <br>
+    Shinin' down on me <br>
+    Moon, tell me if I could <br>
+    Send up my heart to you? <br>
+    So when I die, which I must do <br>
+    Could it shine down here with you? <br>
+    <br>
+    'Cause my love is mine, all mine <br>
+    I love, my, my, mine <br>
+    Nothing in the world belongs to me <br>
+    But my love, mine, all mine, all mine <br>
+<br>
+    My baby here on Earth <br>
+    Showed me what my heart was worth <br>
+    So when it comes to be my turn <br>
+    Could you shine it down here for her? <br>
+<br>
+    'Cause my love is mine, all mine <br>
+    I love, my, my, mine <br>
+    Nothing in the world belongs to me <br>
+    But my love, mine, all mine <br>
+    Nothing in the world is mine for free <br>
+    But my love, mine, all mine, all mine <br>
+    `,
+ "the 1975.mp3": ` 
+    I know a place <br>
+    It's somewhere I go when I need to remember your face <br>
+    We get married in our heads <br>
+    Something to do while we try to recall how we met <br>
+<br>
+    Do you think I have forgotten? <br>
+    Do you think I have forgotten? <br>
+    Do you think I have forgotten <br>
+    About you? <br>
+<br>
+    You and I (Don't let go) <br>
+    We're alive (Don't let go) <br>
+    With nothing to do, I could lay and just look in your eyes <br>
+    Wait (Don't let go) <br>
+    And pretend (Don't let go, oh) <br>
+    Hold on and hope that we'll find our way back in the end (In the end) <br>
+<br>
+    Do you think I havе forgotten? <br>
+    Do you think I have forgotten? <br>
+    Do you think I havе forgotten <br>
+    About you? <br>
+    Do you think I have forgotten? <br>
+    Do you think I have forgotten? <br>
+    Do you think I have forgotten <br>
+    About you? <br>
+<br>
+    And there was something about you that now I can't remember <br>
+    It's the same damn thing that made my heart surrender <br>
+    And I'll miss you on a train, I'll miss you in the mornin' <br>
+    I never know what to think about <br>
+    I think about you (Don't let go) <br>
+    About you (Don't let go) <br>
+<br>
+    Do you think I have forgotten <br>
+    About you? <br>
+    About you (Don't let go, oh) <br>
+    About you <br>
+    About you <br>
+    Do you think I have forgotten <br>
+    About you? <br>
+    About you (Don't let go) <br>
+\
+    `,
+ "we fell in.mp3": ` 
+    Smoking cigarettes on the roof <br>
+    You look so pretty and I love this view <br>
+<br>
+    We fell in love in October <br>
+    That's why I love fall <br>
+    Looking at the stars <br>
+    Admiring from afar <br>
+<br>
+    My girl, my girl, my girl <br>
+    You will be my girl <br>
+    My girl, my girl, my girl <br>
+    You will be my world <br>
+    My world, my world, my world <br>
+    You will be my girl <br>
+<br>
+    Smoking cigarettes on the roof <br>
+    You look so pretty and I love this view <br>
+    Don't bother looking down <br>
+    We're not going that way <br>
+    At least I know I am here to stay <br>
+<br>
+    We fell in love in October <br>
+    That's why I love fall <br>
+    Looking at the stars <br>
+    Admiring from afar <br>
+<br>
+    My girl, my girl, my girl <br>
+    You will be my girl <br>
+    My girl, my girl, my girl <br>
+    You will be my girl <br>
+<br>
+    My girl, my girl, my girl <br>
+    You will be my girl <br>
+    My girl, my girl, my girl <br>
+    You will be my world <br>
+    My world, my world, my world <br>
+    You will be my girl <br>
+    `,
+ "an art.mp3": ` 
+    Darling, don't move too much <br>
+    'Cause you might break the things that you have touched <br>
+    But let me tell you, don't go too far <br>
+    And just enjoy this artistic room of ours <br>
+    This empty canvas that they misunderstood <br>
+    I wanna paint you in it, but I'm not good <br>
+    'Cause I wanna look at you when we are apart <br>
+    'Cause you're not just a human being, you are art <br>
+<br>
+    So darling, darling don't be scared <br>
+    'Cause even if I look everywhere <br>
+    Your colors caught my eye <br>
+    And you're my favorite sight to see <br>
+    It's from the way that you move <br>
+    And everything that you do <br>
+    And after that it's when I realize <br>
+    That I lovе you <br>
+<br>
+    You told me to look everywhеre else <br>
+    But I said no 'cause when I look at you, my heart always melts <br>
+    So I stayed, even though you're a mess <br>
+    'Cause you're like drugs <br>
+    And with you, yes I'm obsessed <br>
+<br>
+    So darling, darling don't be scared <br>
+    'Cause even if I look everywhere <br>
+    Your colors caught my eye <br>
+    And you're my favorite sight to see <br>
+    It's from the way that you move <br>
+    And everything that you do <br>
+    And after that it's when I realize <br>
+    That I love you <br>
+<br>
+    So darling, darling don't be scared <br>
+    'Cause even if I look everywhere <br>
+    Your colors caught my eye <br>
+    And you're my favorite sight to see <br>
+    `,
+ "love..mp3": ` 
+    Between people <br>
+    Between the wind <br>
+    Each person has their own desires <br>
+    Painted together <br>
+<br>
+    Ooh, when it becomes firm enough to stand on <br>
+    Ah-oh, then it becomes my world <br>
+<br>
+    My small heart <br>
+    And the good things in it <br>
+    Break and harden <br>
+    Melt and fall away <br>
+    And only then can I see my eternity <br>
+<br>
+    Love between people <br>
+    Everyone gathers together, oh-oh-oh-oh <br>
+    (Ah-oh) Hoping for eternity <br>
+    If we bury our bodies and hearts, oh-oh-oh, oh-oh <br>
+<br>
+    Then our world becomes perfect, oh-oh <br>
+    With love <br>
+    With love <br>
+<br>
+    My small heart <br>
+    Like small waves inside <br>
+    Break and push towards you <br>
+    Melting and falling away <br>
+    And only then can I see my eternity <br>
+    `
+
+  
+  };
+
+  function loadSong(index) {
+    const song = playlist[index];
+    audio.src = song.src;
+    document.getElementById("song-title").textContent = song.title;
+
+    // ganti lirik kalau ada di database
+    const lyricBox = document.getElementById("lyrics");
+    lyricBox.innerHTML = lyricsData[song.src] || "Lirik belum tersedia untuk lagu ini.";
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play();
+      playBtn.textContent = "⏸ Pause";
+    } else {
+      audio.pause();
+      playBtn.textContent = "▶ Play";
+    }
+  });
+
+  stopBtn.addEventListener("click", () => {
+    audio.pause();
+    audio.currentTime = 0;
+    playBtn.textContent = "▶ Play";
+  });
+
+  prevBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+    loadSong(currentIndex);
+    audio.play();
+    playBtn.textContent = "⏸ Pause";
+  });
+
+  nextBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % playlist.length;
+    loadSong(currentIndex);
+    audio.play();
+    playBtn.textContent = "⏸ Pause";
+  });
+
+  repeatBtn.addEventListener("click", () => {
+    isRepeat = !isRepeat;
+    audio.loop = isRepeat;
+    repeatBtn.textContent = isRepeat ? "🔁 Repeat : On" : "🔁 Repeat : Off";
+  });
+
+  // klik baris tabel buat play lagu
+  document.querySelectorAll("tbody tr").forEach((row, index) => {
+    row.addEventListener("click", () => {
+      currentIndex = index;
+      loadSong(currentIndex);
+      audio.play();
+      playBtn.textContent = "⏸ Pause";
+    });
+  });
+ const progressBar = document.getElementById("progressBar");
+const currentTimeEl = document.getElementById("currentTime");
+const totalTimeEl = document.getElementById("totalTime");
+
+// Fungsi format waktu (detik → menit:detik)
+function formatTime(seconds) {
+  let min = Math.floor(seconds / 60);
+  let sec = Math.floor(seconds % 60);
+  if (sec < 10) sec = "0" + sec;
+  return `${min}:${sec}`;
+}
+
+// Update total durasi pas lagu siap
+audio.addEventListener("loadedmetadata", () => {
+  totalTimeEl.textContent = formatTime(audio.duration);
+});
+
+// Update current time + progress bar saat lagu jalan
+audio.addEventListener("timeupdate", () => {
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+
+  if (!isNaN(audio.duration)) {
+    const progress = (audio.currentTime / audio.duration) * 100;
+    progressBar.value = progress;
+  }
+});
+
+// Kalau user geser progress bar → ubah posisi lagu
+progressBar.addEventListener("input", () => {
+  if (!isNaN(audio.duration)) {
+    const seekTime = (progressBar.value / 100) * audio.duration;
+    audio.currentTime = seekTime;
+  }
+});
+
+</script>
+</body>
+</html>

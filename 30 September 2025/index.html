@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Fotobox</title>
+</head>
+<body>
+    <div class="wiow">
+        <h1>Fotobox by Wiona</h1>
+    </div>
+    <div class="bungkus">
+        <div class="hai">
+            <h2>Smile for the camera. Cheesee!</h2>
+            <video src="" id="video" autoplay></video>
+            <button id="snap">Take Foto</button>
+            <canvas id="canvas" style="display: none;"></canvas>
+        </div>
+        <div class="wio">
+            <div class="foto" id="photos"></div>
+        </div>
+    </div>
+    <script>
+        const video = document.getElementById('video');
+        const snapButton = document.getElementById('snap');
+        const canvas = document.getElementById('canvas');
+        const photosDiv = document.getElementById('photos');
+        const context = canvas.getContext('2d');
+
+        navigator.mediaDevices.getUserMedia({video : true})
+            .then(stream => {
+                video.srcObject = stream;
+            })
+            .catch(err => {
+                console.log('tidak bisa akses kamera',err)
+            })
+            
+            snapButton.addEventListener('click',()=>{
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const imgData = canvas.toDataURL('image/png')
+                const img = document.createElement('img');
+                img.src = imgData;
+                photosDiv.appendChild(img);
+            })
+            video.addEventListener("loadedmetadata", () => {
+                canvas.width = video.videoWidth;
+                 canvas.height = video.videoHeight;
+                });
+
+    </script>
+</body>
+</html>

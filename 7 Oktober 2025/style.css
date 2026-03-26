@@ -1,0 +1,61 @@
+*{
+    margin: 0;
+    padding: 0; 
+}
+
+body {
+    background-color: antiquewhite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin: 10px;
+}
+
+.box {
+    background-color: rgb(189, 201, 175);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30%;
+    height: 30vh;
+    border-radius: 10px;
+    box-shadow: 2px 4px 5px rgb(123, 120, 120);
+    transform: translateX(400%);
+    transition: transform 0.4s ease;
+    margin: 10px;
+}
+
+.box:nth-of-type(even){
+    transform: translateX(-400%);
+}
+
+.box.show {
+    transform: translateX(0);
+}
+
+.box h2{
+    font-size: 45px;
+    text-align: center;
+    justify-content: center;
+}
+
+/* Responsive code here */
+@media(max-width: 667px){
+
+    h1{
+        font-size: 15pt;
+        text-align: center;
+    }
+
+    .box {
+        width: 90%;
+    } 
+
+}
